@@ -1,4 +1,4 @@
-public class Employe {
+public class Employe implements Comparable<Employe>{
 
     private int id;
     private String nom;
@@ -44,4 +44,9 @@ public class Employe {
                 ", nomDepartement='" + nomDepartement + '\'' +
                 ", grade=" + grade +
                 '}';}
+
+    @Override
+    public int compareTo(Employe o) {
+        return this.getId() - o.getId();
+    }
 }

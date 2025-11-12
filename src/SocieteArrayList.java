@@ -1,7 +1,8 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe>{
+public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe> {
 
     private ArrayList<Employe> employes = new ArrayList<>();
 
@@ -38,10 +39,14 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
     }
 
     @Override
-    public void trierEmployeParId(){}
+    public void trierEmployeParId(){
+        Collections.sort(employes);
+    }
 
     @Override
-    public void trierEmployeParNomDepartementEtGrade(){}
+    public void trierEmployeParNomDepartementEtGrade(){
+        Collections.sort(employes, new DepartementComparator().thenComparing(new GradeComparator()));
+    }
 
     @Override
     public List<Employe> rechercheParDepartement(String nomDepartement){
