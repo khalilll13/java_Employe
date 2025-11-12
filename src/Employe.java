@@ -45,6 +45,15 @@ public class Employe implements Comparable<Employe>{
                 ", grade=" + grade +
                 '}';}
 
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null) return false;
+        if (o instanceof Employe e){
+            return id==e.getId() && nom.equals(e.getNom());
+        }
+        return false;
+    }
+
     @Override
     public int compareTo(Employe o) {
         return this.getId() - o.getId();
