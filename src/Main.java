@@ -19,5 +19,27 @@ public class Main {
 
         list.rechercheParDepartement("Marketing");
 
+        //test map prosit 11
+        AffectationHashMap aff = new AffectationHashMap();
+
+        Employe e4 = new Employe(1, "mahmoud","mahmoud","Marketing", 10);
+        Employe e5 = new Employe(2, "khalil", "khalil", "Sales", 13);
+        Employe e6 = new Employe(3, "Myriam","Myriam" , "Sales", 22);
+
+        Departement d1 = new Departement(10, "Informatique", 30);
+        Departement d2 = new Departement(20, "Finance", 15);
+
+        // Ajout
+        aff.ajouterEmployeDepartement(e4, d1);
+        aff.ajouterEmployeDepartement(e5, d1);
+        aff.ajouterEmployeDepartement(e6, d2);
+
+        aff.afficherEmployesEtDepartements();
+
+        aff.ajouterEmployeDepartement(e1, d2);
+        aff.afficherEmployesEtDepartements();
+
+        System.out.println(aff.trierMap());
     }
-}
+
+    }
